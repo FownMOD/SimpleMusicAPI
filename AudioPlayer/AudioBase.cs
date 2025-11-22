@@ -32,7 +32,21 @@ namespace SimpleMusicAPI.AudioPlayer
         public bool IsPlaying { get; set; } = false;
         public bool IsLoop { get; set; } = false;
         public float AudioLength { get; private set; }
-
+        public static AudioBase Get(string name)
+        {
+            return BaseByName[name];
+        }
+        public static bool TryGet(string name, out AudioBase result)
+        {
+            AudioBase audioBase = Get(name);
+            if (audioBase == null)
+            {
+                result = null;
+                return false;
+            }
+            result = audioBase;
+            return true;
+        }
         public void Stop(bool Destroy = false)
         {
             if (IsPlaying)
